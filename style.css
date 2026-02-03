@@ -1,0 +1,381 @@
+/* =========================================
+   1. GLOBAL CONSTITUTION (核心宪法)
+   ========================================= */
+   :root {
+    --brand-red: #E60012;
+    --brand-red-light: #FFF0F0;
+    --brand-purple: #7048E8;
+    --brand-purple-deep: #2E0B45;
+    --brand-blue: #0066B1;
+    --bg-dark-base: #050505;
+    --bg-dark-surface: #141414;
+    --text-white: #FFFFFF;
+    --border-light: rgba(255, 255, 255, 0.25);
+    --grad-timeline: linear-gradient(to right, #7048E8, #E60012);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark-base);
+    color: var(--text-white);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/* 全局布局容器：修正手机端地址栏遮挡问题 */
+.section-cover, .section-credentials, .section-solutions, .section-clients, .section-team {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh; /* Mobile viewport fix */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   SECTION 1: COVER (封面)
+   ========================================= */
+.section-cover { background-color: #000; flex-direction: column; }
+.cover-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+.bg-media { width: 100%; height: 100%; object-fit: cover; }
+.cover-mask { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%); }
+.cover-content { position: relative; z-index: 10; text-align: center; padding: 0 20px; max-width: 1400px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.cover-title-cn { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.2; letter-spacing: 0.05em; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+.cover-title-en { font-family: "ITC Avant Garde Gothic W1G", sans-serif; font-size: clamp(1.1rem, 2.5vw, 2.1rem); font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.9); }
+.cover-line { width: 112px; height: 5px; background: linear-gradient(90deg, #7048E8 0%, #E60012 100%); border-radius: 6px 6px 0 0; margin-top: 14px; box-shadow: 0 0 15px rgba(112,72,232,0.5); animation: shimmer 2.8s ease-in-out infinite; }
+@keyframes shimmer { 0% { filter: brightness(1); } 60% { filter: brightness(1.2); } 100% { filter: brightness(1); } }
+.cover-footer { position: absolute; bottom: 8%; z-index: 10; display: flex; justify-content: center; width: 100%; }
+.cover-logo { height: 70px; width: auto; filter: drop-shadow(0 2px 12px rgba(90,40,128,0.11)); opacity: 0; transition: transform 0.3s; }
+.cover-logo.visible { opacity: 0.98; }
+
+/* =========================================
+   SECTION 2: CREDENTIALS (简介)
+   ========================================= */
+.section-credentials { background-color: #0d0d0f; }
+.layer-texture { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.3; mix-blend-mode: overlay; pointer-events: none; }
+.bg-base { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2); }
+.layer-visual { position: absolute; top: 0; right: 0; width: 65%; height: 100%; z-index: 2; }
+.fg-media { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.1) 10%, black 50%, black 100%); mask-image: linear-gradient(to right, transparent 0%, black 50%); transform-origin: center right; }
+.layer-content { position: relative; z-index: 10; width: 50%; padding-left: 8vw; padding-right: 40px; margin-right: auto; }
+.cred-header { margin-bottom: 56px; position: relative; padding-left: 20px; }
+.cred-header::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; background: #E60012; border-radius: 2px; box-shadow: 0 0 10px rgba(230, 0, 18, 0.4); }
+.cred-subtitle { font-family: "ITC Avant Garde Gothic W1G", sans-serif; font-size: 0.85rem; letter-spacing: 0.3em; color: rgba(255,255,255,0.6); margin-bottom: 12px; font-weight: 500; }
+.cred-title { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.1; background: linear-gradient(135deg, #FFFFFF 0%, #E0E0E0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cred-text-group { display: flex; flex-direction: column; gap: 40px; }
+.cred-text-block { font-size: 1.05rem; line-height: 1.8; color: rgba(255, 255, 255, 0.75); max-width: 580px; }
+.cred-text-block:not(:first-child)::before { content: ''; display: block; width: 40px; height: 1px; background: rgba(255,255,255,0.15); margin-bottom: 24px; }
+
+@media (max-width: 1024px) {
+    .section-credentials { flex-direction: column; justify-content: flex-start; padding-top: 80px; }
+    .layer-visual { position: relative; width: 100%; height: 40vh; order: -1; }
+    .fg-media { -webkit-mask-image: linear-gradient(to top, transparent 0%, black 50%); }
+    .layer-content { width: 100%; padding: 40px 24px; order: 0; }
+}
+
+/* =========================================
+   SECTION 3: SOLUTIONS (生态图)
+   ========================================= */
+.section-solutions { background: radial-gradient(circle at 40% 50%, #1a1a1a 0%, #080808 70%); }
+.sol-bg-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.orbit-bg-ring { position: absolute; top: 50%; left: 42%; transform: translate(-50%, -50%); width: 950px; height: 950px; border: 2px dashed rgba(255,255,255,0.1); border-radius: 50%; }
+
+/* Stage Wrapper: Scaling logic */
+.sol-stage-wrapper { width: 1600px; height: 900px; position: relative; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; }
+.sol-container { width: 100%; height: 100%; display: grid; grid-template-columns: 80% 20%; padding: 0 40px; position: relative; z-index: 10; }
+
+.chart-wrapper { position: relative; width: 100%; height: 100%; left: -70px; }
+.core-anchor { position: absolute; top: 50%; left: 42%; width: 0; height: 0; z-index: 10; }
+.retail-core { position: absolute; transform: translate(-50%, -50%); width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #2a2a2a, #000); border: 2px solid rgba(255,255,255,0.3); z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 0 80px rgba(0,0,0,0.9); }
+.retail-core::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgba(230, 0, 18, 0.6); animation: pulse 3s infinite; }
+.core-title { font-size: 2.4rem; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.core-en { font-size: 1rem; color: var(--brand-red); font-family: "ITC Avant Garde Gothic W1G"; letter-spacing: 0.2em; background: rgba(0,0,0,0.8); padding: 4px 10px; border-radius: 4px; }
+.core-line { width: 100%; height: 1px; background: rgba(255,255,255,0.2); position: absolute; top: 50%; }
+
+.panel-toc { position: absolute; top: -130px; left: 0; width: 580px; height: 130px; background: rgba(30,30,30,0.9); border-radius: 0 16px 16px 0; border: 1px solid var(--border-light); z-index: 20; display: flex; align-items: center; padding-left: 140px; backdrop-filter: blur(10px); }
+.panel-tob { position: absolute; top: 0; left: 0; width: 580px; height: 130px; background: rgba(30,30,30,0.9); border-radius: 0 16px 16px 0; border: 1px solid var(--border-light); z-index: 20; display: flex; align-items: center; padding-left: 140px; backdrop-filter: blur(10px); }
+.p-content { display: flex; width: 100%; height: 100%; align-items: center; }
+.p-head { width: 110px; padding-right: 16px; border-right: 1px solid var(--border-light); display: flex; flex-direction: column; justify-content: center; height: 60%; flex-shrink: 0; }
+.ph-title { font-size: 2rem; font-weight: 700; font-family: "ITC Avant Garde Gothic W1G"; line-height: 1; }
+.ph-sub { font-size: 0.75rem; color: #aaa; margin-top: 6px; white-space: nowrap; }
+.p-actions { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding: 0 24px; }
+.act-item { font-size: 0.95rem; color: rgba(255,255,255,0.95); display: flex; align-items: center; white-space: nowrap; font-weight: 500; }
+.act-dot { width: 5px; height: 5px; background: var(--brand-red); margin-right: 8px; border-radius: 50%; }
+
+.platform-dock { position: absolute; top: 150px; left: 140px; width: 440px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; z-index: 15; }
+.dock-item { aspect-ratio: 1.5; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; justify-content: center; align-items: center; transition: transform 0.3s; }
+.dock-item:hover { transform: scale(1.05); border-color: rgba(255,255,255,0.3); }
+.dock-item img { width: 80%; height: 80%; object-fit: contain; }
+
+/* --- S3 样式升级补丁 Start --- */
+
+/* 卫星节点升级：尺寸对齐核心，增加质感 */
+.sat-node {
+    position: absolute;
+    width: 260px;  /* 升级：从 190px -> 260px (与 Core 等大) */
+    height: 260px;
+    /* 优化色调：不再是死板的纯白，改为极淡的球体渐变，增加体积感 */
+    background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E6E6EB 100%);
+    /* 增加外发光，柔化与深色背景的边界 */
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(255,255,255,0.5);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #1D1D1F;
+    z-index: 100;
+}
+
+/* 呼吸光环同步放大 */
+.sat-node::before {
+    width: 300px; /* 随本体放大 */
+    height: 300px;
+    border: 2px solid rgba(255,255,255,0.15);
+}
+
+/* 图标容器微调 */
+.sat-icon-box {
+    margin-bottom: 12px; /* 拉大间距 */
+    transform: scale(1.3); /* 图标放大 1.3 倍 */
+}
+
+/* 标题字体适配调整 */
+.sn-title {
+    font-size: 2rem; /* 升级：从 1.3rem -> 2rem (更有分量) */
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #000000;
+    margin-bottom: 6px;
+}
+
+/* 英文小标适配 */
+.sn-en {
+    font-size: 0.85rem; /* 微调放大 */
+    color: #666;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* 列表内容适配 */
+.sn-list {
+    font-size: 1rem; /* 提升可读性 */
+    color: #333;
+    line-height: 1.5;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* --- S3 样式升级补丁 End --- */
+.sat-icon-box { margin-bottom: 8px; color: var(--brand-red); }
+.sn-title { font-size: 1.3rem; font-weight: 800; color: #1D1D1F; margin-bottom: 4px; }
+.sn-en { font-size: 0.75rem; color: #555; font-family: "ITC Avant Garde Gothic W1G"; font-weight: 700; margin-bottom: 8px; }
+.sn-list { font-size: 0.85rem; color: #333; line-height: 1.4; font-weight: 600; }
+.pos-brand { top: -355px; left: 0; transform: translate(-50%, 0); }
+.pos-serv { top: 0; left: -280px; transform: translate(-50%, -50%); }
+.pos-comm { top: 355px; left: 0; transform: translate(-50%, -100%); }
+.conn-line { position: absolute; background: rgba(255,255,255,0.6); z-index: 5; transform-origin: 0 0; }
+.ln-brand { top: -195px; left: 0; width: 2px; height: 150px; transform: translate(-50%, -100%); }
+.ln-serv { top: 0; left: -130px; width: 60px; height: 2px; transform: translate(-100%, -50%); }
+.ln-comm { top: 195px; left: 0; width: 2px; height: 150px; transform: translate(-50%, 0); }
+
+.sol-text-col { display: flex; flex-direction: column; justify-content: center; padding-left: 40px; border-left: 1px solid var(--border-light); z-index: 20; }
+.team-tag { font-size: 0.9rem; color: #888; letter-spacing: 0.15em; margin-bottom: 12px; font-weight: 700; }
+.sol-header-en { font-family: "ITC Avant Garde Gothic W1G"; font-size: 1rem; color: var(--brand-red); letter-spacing: 0.2em; margin-bottom: 24px; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+.sol-header-en::before { content: ''; width: 30px; height: 2px; background: var(--brand-red); }
+.sol-main-title { font-size: 2.4rem; line-height: 1.3; font-weight: 300; margin-bottom: 40px; }
+.sol-main-title strong { font-weight: 700; color: #fff; }
+.sol-desc-cn { font-size: 1.2rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.05); opacity: 0.2; } 100% { transform: scale(1); opacity: 0.5; } }
+@keyframes sat-breathe-ring { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.36; } 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.16; } }
+
+/* 移动端强制重构 S3 */
+@media (max-width: 1200px) {
+    .section-solutions { height: auto !important; padding: 60px 20px; overflow-y: visible !important; display: block; }
+    .sol-stage-wrapper { width: 100%; height: auto; aspect-ratio: auto; display: block; transform: none !important; }
+    .sol-container { display: flex !important; flex-direction: column; gap: 40px; padding: 0; }
+    .chart-wrapper { display: none !important; } /* Mobile hide complex chart */
+    .sol-text-col { border: none; padding: 0; text-align: left; }
+    .sol-main-title { font-size: 1.8rem; }
+}
+
+/* =========================================
+  /* ================= SECTION 4: CLIENTS (客户墙 - 修复版) ================= */
+.section-clients {
+    background-color: #000;
+    padding: 0; /* 移除可能存在的内边距 */
+    display: block; /* 移除 flex center，防止高度塌陷 */
+    width: 100%;
+    height: 100vh; /* 强制占满一屏 */
+    overflow: hidden;
+}
+
+.client-grid {
+    display: grid;
+    /* 强制分为3列3行，且每一行都强制填满剩余空间的 1/3 */
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr); 
+    width: 100%;
+    height: 100%; /* 关键：网格容器撑满父级 */
+    gap: 1px;
+    background-color: rgba(255,255,255,0.1);
+}
+
+.grid-item {
+    position: relative;
+    width: 100%;
+    height: 100%; /* 单元格撑满网格 */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    cursor: default;
+}
+
+.item-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 关键：保证图片填满格子，不留黑边，也不变形压缩 */
+    object-position: center; /* 居中显示 */
+    opacity: 0.8;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 1;
+}
+
+/* 遮罩层逻辑保持不变 */
+.item-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    transition: background 0.4s;
+    z-index: 2;
+}
+
+/* Logo 保持不变 */
+.item-logo {
+    position: relative;
+    z-index: 10;
+    width: 160px;
+    max-width: 60%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.4s;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+.item-fallback-text {
+    position: absolute;
+    z-index: 5;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: "ITC Avant Garde Gothic W1G";
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 交互 */
+.grid-item:hover .item-bg {
+    transform: scale(1.15);
+    opacity: 1;
+}
+.grid-item:hover .item-mask {
+    background: rgba(0,0,0,0.5);
+}
+.grid-item:hover .item-logo {
+    transform: scale(1.1);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .section-clients {
+        height: auto; /* 手机端允许滚动 */
+        min-height: 100vh;
+    }
+    .client-grid {
+        /* 手机端改为 2列布局 */
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(5, 25vh); /* 强制每行高度 */
+    }
+    /* 最后一张单独占满 */
+    .grid-item:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* =========================================
+   SECTION 5: TEAM (团队)
+   ========================================= */
+.section-team { background: linear-gradient(160deg, #000000 0%, var(--brand-purple-deep) 40%, #150520 100%); flex-direction: column; padding: 80px 4vw; overflow: hidden; }
+.glow-spot { position: absolute; border-radius: 50%; opacity: 0.4; filter: blur(80px); animation: float-glow 10s infinite alternate; z-index: 0; }
+.glow-1 { width: 800px; height: 800px; background: radial-gradient(circle, #7048E8 0%, transparent 70%); top: -20%; left: -10%; }
+.glow-2 { width: 600px; height: 600px; background: radial-gradient(circle, #E60012 0%, transparent 70%); bottom: -20%; right: -10%; animation-delay: -5s; }
+@keyframes float-glow { 0% { transform: translate(0,0); } 100% { transform: translate(40px, 40px); } }
+
+.top-right-deco { position: absolute; top: 5%; right: 2%; z-index: 1; pointer-events: none; }
+.deco-text-watermark { font-family: "ITC Avant Garde Gothic W1G"; font-size: 8rem; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.1); opacity: 0.5; }
+
+.team-container { position: relative; z-index: 10; width: 100%; max-width: 1700px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: center; }
+.gallery-wrapper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: end; min-height: 600px; }
+.member-item { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Formation Logic */
+.member-item:nth-child(2) { margin-bottom: -40px; z-index: 10; } /* 07 */
+.member-item:nth-child(1) { margin-top: 40px; z-index: 5; } /* Bohang */
+.member-item:nth-child(3) { margin-bottom: -40px; z-index: 10; } /* Saila */
+.member-item:nth-child(5) { margin-top: -40px; z-index: 5; } /* Qiushi */
+.member-item:nth-child(4) { transform: scale(1.05); z-index: 20; } /* Fanli Center */
+.member-item:nth-child(6) { margin-top: -120px; transform: scale(0.95); z-index: 15; } /* Nezha */
+
+.member-item:hover { transform: scale(1.15) !important; z-index: 50; }
+.member-visual { width: 100%; aspect-ratio: 0.8; background: radial-gradient(circle at bottom, rgba(255,255,255,0.1) 0%, transparent 70%); border-bottom: 1px solid rgba(255,255,255,0.15); border-radius: 50% 50% 12px 12px; display: flex; align-items: flex-end; justify-content: center; overflow: visible; }
+.member-item:nth-child(4) .member-visual { background: radial-gradient(circle at bottom, rgba(230,0,18,0.2) 0%, transparent 80%); border-bottom-color: rgba(230,0,18,0.5); }
+.member-img { width: 110%; height: auto; max-height: 115%; object-fit: cover; object-position: bottom; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.5)); transition: transform 0.4s; }
+.member-item:hover .member-img { transform: translateY(-15px) scale(1.05); }
+
+.member-tag { position: absolute; bottom: 25px; background: rgba(255,255,255,0.9); color: #1D1D1F; padding: 8px 18px; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); text-align: center; min-width: 110px; backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.4); }
+.tag-name { font-size: 0.95rem; font-weight: 800; font-family: "ITC Avant Garde Gothic W1G"; line-height: 1.1; }
+.tag-slogan { font-size: 0.7rem; color: #555; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+
+.structure-panel { display: flex; flex-direction: column; gap: 24px; }
+.section-header { border-left: 4px solid var(--brand-red); padding-left: 20px; }
+.header-sub { font-family: "ITC Avant Garde Gothic W1G"; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--brand-red); text-transform: uppercase; margin-bottom: 6px; }
+.header-title { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+.header-highlight { color: #bfaee3; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(6, 60px); gap: 16px; }
+.stat-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px); transition: transform 0.3s; }
+.stat-box:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+.stat-val { font-family: "ITC Avant Garde Gothic W1G"; font-size: 2.2rem; font-weight: 700; background: linear-gradient(135deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-label { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.8); }
+.stat-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 8px; }
+.stat-bar-fill { height: 100%; background: var(--brand-red); width: 0%; }
+
+.box-auto { grid-column: span 7; grid-row: span 3; background: linear-gradient(135deg, rgba(230,0,18,0.12), rgba(0,0,0,0.2)); border-color: rgba(230,0,18,0.25); }
+.box-auto .stat-val { font-size: 3rem; }
+.box-ecom { grid-column: span 5; grid-row: span 3; background: linear-gradient(135deg, rgba(112,72,232,0.12), rgba(0,0,0,0.2)); border-color: rgba(112,72,232,0.25); }
+.box-ecom .stat-bar-fill { background: #7048E8; }
+.box-ads { grid-column: span 5; grid-row: span 3; } .box-ads .stat-bar-fill { background: #FF9A9E; }
+.box-mcn { grid-column: span 4; grid-row: span 3; }
+.box-consult { grid-column: span 3; grid-row: span 3; }
+
+@media (max-width: 1300px) {
+    .team-container { grid-template-columns: 1fr; gap: 60px; }
+    .gallery-wrapper { max-width: 900px; margin: 0 auto; }
+    .stats-grid { display: flex; flex-wrap: wrap; }
+    .stat-box { width: 48%; height: 160px; }
+    .box-auto { width: 100%; }
+}
+@media (max-width: 768px) {
+    .gallery-wrapper { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .member-item:nth-child(n) { margin: 0 !important; transform: none !important; }
+    .stat-box { width: 100%; }
+}
